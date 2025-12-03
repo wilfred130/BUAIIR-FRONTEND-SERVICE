@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Publications from "./pages/Publications";
 import News from "./pages/News";
 import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import ResearchAreas from "./pages/ResearchAreas";
 import NotFound from "./pages/NotFound";
 
@@ -23,6 +24,7 @@ const App = () => (
           <Route path="/publications" element={<Publications />} />
           <Route path="/news" element={<News />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/research" element={<ResearchAreas />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
