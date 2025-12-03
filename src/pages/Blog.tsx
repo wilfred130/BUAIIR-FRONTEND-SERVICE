@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -7,6 +8,7 @@ import { Calendar, Clock, User, ArrowRight } from "lucide-react";
 
 const blogPosts = [
   {
+    slug: "modern-web-development-2024",
     title: "The Complete Guide to Modern Web Development in 2024",
     excerpt: "Everything you need to know about building performant, accessible, and beautiful web applications using the latest tools and frameworks.",
     author: "Sarah Johnson",
@@ -16,6 +18,7 @@ const blogPosts = [
     featured: true,
   },
   {
+    slug: "designing-for-accessibility",
     title: "Designing for Accessibility: A Practical Approach",
     excerpt: "Learn how to create inclusive digital experiences that work for everyone, regardless of ability or device.",
     author: "Michael Chen",
@@ -25,6 +28,7 @@ const blogPosts = [
     featured: true,
   },
   {
+    slug: "css-grid-basics-to-advanced",
     title: "Understanding CSS Grid: From Basics to Advanced Layouts",
     excerpt: "A comprehensive deep-dive into CSS Grid, covering everything from basic concepts to complex responsive layouts.",
     author: "Emily Rodriguez",
@@ -34,6 +38,7 @@ const blogPosts = [
     featured: false,
   },
   {
+    slug: "react-server-components",
     title: "React Server Components: What You Need to Know",
     excerpt: "An exploration of React Server Components and how they change the way we think about building React applications.",
     author: "David Kim",
@@ -43,6 +48,7 @@ const blogPosts = [
     featured: false,
   },
   {
+    slug: "building-scalable-design-systems",
     title: "Building Scalable Design Systems",
     excerpt: "Best practices for creating and maintaining design systems that scale with your organization.",
     author: "Lisa Thompson",
@@ -52,6 +58,7 @@ const blogPosts = [
     featured: false,
   },
   {
+    slug: "performance-optimization-techniques",
     title: "Performance Optimization Techniques for Modern Websites",
     excerpt: "Practical strategies to improve your website's loading speed and overall performance.",
     author: "James Wilson",
@@ -61,6 +68,7 @@ const blogPosts = [
     featured: false,
   },
   {
+    slug: "introduction-to-typescript",
     title: "Introduction to TypeScript for JavaScript Developers",
     excerpt: "A beginner-friendly guide to getting started with TypeScript and understanding its benefits.",
     author: "Anna Martinez",
@@ -70,6 +78,7 @@ const blogPosts = [
     featured: false,
   },
   {
+    slug: "future-of-no-code-low-code",
     title: "The Future of No-Code and Low-Code Platforms",
     excerpt: "Exploring how no-code and low-code tools are changing the landscape of software development.",
     author: "Robert Brown",
@@ -129,32 +138,34 @@ const Blog = () => {
             <h2 className="font-display text-2xl font-bold mb-8">Featured Articles</h2>
             <div className="grid md:grid-cols-2 gap-6">
               {featuredPosts.map((post, index) => (
-                <Card key={index} className="hover:shadow-card-hover transition-all duration-300 group cursor-pointer overflow-hidden">
-                  <div className="aspect-video bg-gradient-to-br from-primary/20 to-primary/5"></div>
-                  <CardContent className="p-6">
-                    <Badge variant="secondary" className="mb-3">{post.category}</Badge>
-                    <h3 className="font-display text-xl lg:text-2xl font-bold mb-3 group-hover:text-primary transition-colors">
-                      {post.title}
-                    </h3>
-                    <p className="text-muted-foreground mb-4">{post.excerpt}</p>
-                    <div className="flex items-center justify-between text-sm text-muted-foreground">
-                      <div className="flex items-center gap-4">
+                <Link key={index} to={`/blog/${post.slug}`}>
+                  <Card className="hover:shadow-card-hover transition-all duration-300 group cursor-pointer overflow-hidden h-full">
+                    <div className="aspect-video bg-gradient-to-br from-primary/20 to-primary/5"></div>
+                    <CardContent className="p-6">
+                      <Badge variant="secondary" className="mb-3">{post.category}</Badge>
+                      <h3 className="font-display text-xl lg:text-2xl font-bold mb-3 group-hover:text-primary transition-colors">
+                        {post.title}
+                      </h3>
+                      <p className="text-muted-foreground mb-4">{post.excerpt}</p>
+                      <div className="flex items-center justify-between text-sm text-muted-foreground">
+                        <div className="flex items-center gap-4">
+                          <span className="flex items-center gap-1">
+                            <User className="w-3 h-3" />
+                            {post.author}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {post.date}
+                          </span>
+                        </div>
                         <span className="flex items-center gap-1">
-                          <User className="w-3 h-3" />
-                          {post.author}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {post.date}
+                          <Clock className="w-3 h-3" />
+                          {post.readTime}
                         </span>
                       </div>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        {post.readTime}
-                      </span>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </Link>
               ))}
             </div>
           </div>
@@ -166,20 +177,22 @@ const Blog = () => {
             <h2 className="font-display text-2xl font-bold mb-8">All Articles</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {regularPosts.map((post, index) => (
-                <Card key={index} className="hover:shadow-card-hover transition-all duration-300 group cursor-pointer">
-                  <div className="aspect-video bg-gradient-to-br from-muted to-muted/50"></div>
-                  <CardContent className="p-5">
-                    <Badge variant="outline" className="mb-2">{post.category}</Badge>
-                    <h3 className="font-display text-lg font-semibold mb-2 group-hover:text-primary transition-colors line-clamp-2">
-                      {post.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{post.excerpt}</p>
-                    <div className="flex items-center justify-between text-xs text-muted-foreground">
-                      <span>{post.author}</span>
-                      <span>{post.readTime}</span>
-                    </div>
-                  </CardContent>
-                </Card>
+                <Link key={index} to={`/blog/${post.slug}`}>
+                  <Card className="hover:shadow-card-hover transition-all duration-300 group cursor-pointer h-full">
+                    <div className="aspect-video bg-gradient-to-br from-muted to-muted/50"></div>
+                    <CardContent className="p-5">
+                      <Badge variant="outline" className="mb-2">{post.category}</Badge>
+                      <h3 className="font-display text-lg font-semibold mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                        {post.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{post.excerpt}</p>
+                      <div className="flex items-center justify-between text-xs text-muted-foreground">
+                        <span>{post.author}</span>
+                        <span>{post.readTime}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
               ))}
             </div>
             <div className="text-center mt-12">
