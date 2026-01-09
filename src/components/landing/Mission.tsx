@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
-export function CTA() {
+export function Mission() {
   return (
     <section className="py-20 lg:py-32 bg-foreground text-background relative overflow-hidden">
       {/* Background decoration */}
@@ -13,34 +14,29 @@ export function CTA() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold leading-tight">
-            Ready to build something{" "}
-            <span className="text-primary">amazing?</span>
+            Our Mission, Vision for{" "}
+            <span className="text-primary">tomorrow</span>
           </h2>
           <p className="mt-4 text-lg text-background/70">
-            Join over 200,000 designers and developers building the future of the web.
-            Start creating for free today.
+            Our mission is to advance AI through open, ethical research that
+            creates a positive global impact in health, climate and food
+            Security.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button 
-              variant="hero" 
-              size="xl"
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
-            >
-              Get started free
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-            <Button 
-              variant="heroOutline" 
-              size="xl"
-              className="border-background/20 text-background hover:bg-background/10"
-            >
-              Talk to sales
-            </Button>
+            <Link to={"/publications"} onClick={() => window.scrollTo(0, 0)}>
+              <Button
+                variant="heroOutline"
+                size="xl"
+                className="border-background/20 text-background hover:bg-background/10"
+              >
+                Discover our publications
+              </Button>
+            </Link>
           </div>
 
           <p className="mt-6 text-sm text-background/50">
-            No credit card required · Free forever plan · Cancel anytime
+            Become a part of our journey to shape the future with AI.
           </p>
         </div>
       </div>

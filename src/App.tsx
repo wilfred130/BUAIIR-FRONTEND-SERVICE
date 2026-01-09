@@ -10,6 +10,11 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import ResearchAreas from "./pages/ResearchAreas";
 import NotFound from "./pages/NotFound";
+import Team from "./pages/Team";
+import NewsPost from "./pages/NewsPost";
+import { AuthProvider } from "./hooks/use-Auth";
+import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
 
 const queryClient = new QueryClient();
 
@@ -18,18 +23,24 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/publications" element={<Publications />} />
-          <Route path="/news" element={<News />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/research" element={<ResearchAreas />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/publications" element={<Publications />} />
+            <Route path="/news" element={<News />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogPost />} />
+            <Route path="/team" element={<Team />} />
+            <Route path="/research" element={<ResearchAreas />} />
+            <Route path="/news/:id" element={<NewsPost />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route path="/dashboard/*" element={<Dashboard />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

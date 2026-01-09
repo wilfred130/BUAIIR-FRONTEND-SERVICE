@@ -1,52 +1,53 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import Logo from "../Refactored/Logo";
 
 const navLinks = [
+  { label: "Home", href: "/" },
   { label: "Research", href: "/research" },
   { label: "Publications", href: "/publications" },
   { label: "News", href: "/news" },
   { label: "Blog", href: "/blog" },
+  { label: "Team", href: "/team" },
 ];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
+    <nav className="fixed top-0 left-0 right-0 z-50  bg-nav backdrop-blur-xl ">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center justify-between h-16 md:h-16 lg:h-24 xl:h-28">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
-              <span className="text-primary-foreground font-display font-bold text-lg">W</span>
-            </div>
-            <span className="font-display font-bold text-xl text-foreground">Webcraft</span>
+            <Logo />
+            <span className="font-display font-bold text-base md:text-lg text-primary-foreground leading-none">
+              BUAIIR
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Button key={link.label} variant="nav" size="sm" asChild>
-                <Link to={link.href}>{link.label}</Link>
-              </Button>
-            ))}
+          <div className="hidden md:flex items-center gap-4">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.href;
+              return (
+                <Button
+                  key={link.label}
+                  variant={isActive ? "active" : "ghost"}
+                  size="sm"
+                  asChild
+                >
+                  <Link to={link.href}>{link.label}</Link>
+                </Button>
+              );
+            })}
           </div>
 
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-3">
-            <Button variant="ghost" size="sm">
-              Log in
-            </Button>
-            <Button variant="default" size="sm">
-              Get started
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2 text-foreground"
+            className="md:hidden p-2 text-foreground"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -56,7 +57,7 @@ export function Navbar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden py-4 border-t border-border/50 animate-fade-in">
+          <div className="md:hidden absolute left-0 right-0 top-full bg-nav border-t border-border/50 animate-fade-in shadow-lg z-50 py-4">
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <Link
@@ -68,12 +69,6 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <div className="flex flex-col gap-2 pt-4 mt-2 border-t border-border/50">
-                <Button variant="ghost" className="justify-start">
-                  Log in
-                </Button>
-                <Button variant="default">Get started</Button>
-              </div>
             </div>
           </div>
         )}
